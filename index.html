@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26 İtiraf</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101018;color:white;font-family:Arial,sans-serif;padding:22px}
+header{border-bottom:1px solid #393342;padding-bottom:20px}
+h1{color:#b58aff}
+textarea,input{width:100%;padding:14px;margin:8px 0;background:#201e2b;color:white;border:1px solid #51465f;border-radius:10px}
+button{background:#9464d9;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold}
+.post{background:#211e2b;padding:16px;border-radius:12px;margin:14px 0}
+.name{color:#bd94ff;font-weight:bold}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>26 İTİRAF 🖤</h1>
+<p>26 nömrəli məktəbin etiraf səhifəsi</p>
+</header>
+<h2>İtirafını paylaş</h2>
+<input id="name" placeholder="Adın (anonim üçün boş bırak)">
+<textarea id="message" placeholder="İtirafını yaz..."></textarea>
+<button onclick="addPost()">Paylaş</button>
+<h2>İtiraflar</h2>
+<div id="posts"></div>
+<script>
+function addPost(){
+let name=document.getElementById('name').value.trim();
+let message=document.getElementById('message').value.trim();
+if(!message)return alert('İtirafını yaz!');
+let posts=JSON.parse(localStorage.getItem('itiraflar')||'[]');
+posts.unshift({name:name||'Anonim Öğrenci',message});
+localStorage.setItem('itiraflar',JSON.stringify(posts));
+document.getElementById('message').value='';
+showPosts();
+}
+function showPosts(){
+let posts=JSON.parse(localStorage.getItem('itiraflar')||'[]');
+document.getElementById('posts').replaceChildren();
+posts.forEach(p=>{
+let card=document.createElement('div');
+card.className='post';
+let title=document.createElement('div');
+title.className='name';
+title.textContent=p.name;
+let body=document.createElement('p');
+body.textContent=p.message;
+card.append(title,body);
+document.getElementById('posts').append(card);
+});
+}
+showPosts();
+</script>
+</body>
+</html>
